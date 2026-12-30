@@ -2,101 +2,100 @@
   <img src="assets/hob-icon.svg" alt="hob logo" width="128">
 </p>
 
-# hob
+<h1 align="center">hob</h1>
 
-**Work with your agents, not just through them.**
+<p align="center">
+  <strong>Work with your agents, not just through them.</strong><br>
+  A local-first, privacy-first workspace for AI agents — for developers, office teams, and small businesses.
+</p>
 
-hob is the independent workspace where people and agents work together. It
-supports every way of working with agents:
+<p align="center">
+  <a href="https://hob.app/download">Download</a> ·
+  <a href="https://hob.app/for/private-ai">Private AI</a> ·
+  <a href="https://hob.app/for/developers">For Developers</a> ·
+  <a href="https://hob.app/docs/get-started">Docs</a> ·
+  <a href="https://hob.app/compare">Compare</a> ·
+  <a href="https://hob.app/trust">Trust &amp; Security</a> ·
+  <a href="https://hob.app/pricing">Pricing</a>
+</p>
 
-- **Beside you.** The agent works in view. It operates web pages while you
-  watch, points at details, and hands a step back to you. You mark up pages,
-  images, PDFs, and spreadsheets, and you can take control at any time.
-- **In parallel.** Run several agents on one project, on the same backend or
-  on different backends. Give each agent its own task, let agents review
-  each other's work, and send messages between them.
-- **In the background.** Send a task away and come back to the result. Queue
-  or schedule messages, and keep agents working on a headless Host while you
-  are away.
-- **As automations.** Save useful steps as a skill or an automation. Run it on
-  demand, from an agent, from the CLI, or on a schedule. hob keeps a record of
-  each run.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://hob.app/screenshots/collaboration/workspace-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://hob.app/screenshots/collaboration/workspace-light.png">
+    <img src="https://hob.app/screenshots/collaboration/workspace-light.png" alt="hob workspace showing an agent collaborating beside a live browser preview" width="900">
+  </picture>
+</p>
 
-Whichever way the work runs, it stays in one project with its record: web pages,
-documents, spreadsheets (beta), data, and code, beside the conversations and
-runs that changed them.
+---
 
-**Keep the work. Change what runs it.** Use Claude Code, Codex, OpenCode, or
-Grok Build with your own provider accounts. hob sells workspace software and
-stays out of the inference path.
+## Privacy as a guiding principle
 
-[Download hob](https://hob.dev/download) · [Documentation](https://hob.dev/docs) · [Pricing](https://hob.dev/pricing)
+Privacy is built into hob's architecture, not gated behind an enterprise tier or an opt-in toggle.
+
+- **Local-first storage.** A single local Host process runs on macOS, Windows, Linux, or headless on a server you control. Workspaces, transcripts, turn provenance, and settings live in a local database on your own disk — never synced to a vendor cloud.
+- **Zero-data-retention AI by default.** Every plan includes AI from hob backed only by zero-data-retention model providers and zero-data-retention web search (Brave). We do not log or store conversations or files, train models, or sell data.
+- **Client-side request sealing.** Where a model provider supports it, hob encrypts each request on your machine before it leaves so only the model provider can read it — not hob or any server along the way.
+- **End-to-end encrypted remote access.** Desktop clients, the browser IDE, and `hob mobile` (iOS/Android) connect to your Host over an end-to-end encrypted relay that forwards only ciphertext — or directly over your own network (LAN, VPN, Tailscale).
+- **Secrets out of prompts.** Saved API keys and credentials are encrypted on disk with AES-256 and kept out of agent prompts. Saved web sign-ins fill browser fields directly without exposing passwords to the agent.
+- **Verified updates and zero default telemetry.** Every update is verified with post-quantum NIST ML-DSA-87 signatures (macOS app notarized by Apple; Windows installer signed). hob runs no default tracking analytics, and if you cancel, your local database stays on your disk.
+
+Details and subprocessor list: [Private AI](https://hob.app/for/private-ai) · [Trust & Security](https://hob.app/trust) · [Privacy Policy](https://hob.app/privacy).
+
+---
+
+## Architecture & developer features
+
+hob is built as a local Go Host with thin Electron desktop clients, a browser IDE, `hob mobile`, and a headless server mode — all views of the same live session over one multiplexed transport.
+
+- **Multi-agent, zero lock-in.** Run hob's included zero-retention AI, compatible local models (via OpenCode), or official CLIs (`Claude Code`, `Codex`, `OpenCode`, `Antigravity`, `Grok Build`) side by side in the same workspace.
+- **Tiled workspaces & git worktrees.** Tile agent conversations, terminals, live web previews, diffs, code, Markdown, PDFs, Word documents, spreadsheets, and presentations side by side. Isolate parallel branches with git worktrees or share a checkout when agents should collaborate on the same tree.
+- **Two-way workspace control.** Agents use the `hob` CLI to open panes, inspect live DOMs, operate web pages in view, point at exact lines/elements, annotate files, delegate to child agents, and message other agent panes. You mark up pages, PDFs, images, or diffs and take control of any pane at any time.
+- **Turn-level provenance.** Commits, issues, and automation runs link automatically to the exact conversation turn that produced them, searchable in your local history months later.
+- **Automations, skills, and webhooks.** Combine shell steps and agent steps into scheduled or on-demand automations with per-run records. Hosted webhooks trigger local automations with stored payloads encrypted to a key only your machine holds. Shared skills and automations require explicit human review before their first run.
+- **Desktop control with explicit boundaries.** Opt-in per-app approval lets an agent work in other desktop apps with a one-click Stop control.
+
+See [hob.app/for/developers](https://hob.app/for/developers) and [hob.app/compare](https://hob.app/compare) for comparisons with Conductor, Orca, Paseo, T3 Code, Claude Code desktop, the Codex app, and Cursor.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://hob.app/marketing/hob-simple-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://hob.app/marketing/hob-simple-light.png">
+    <img src="https://hob.app/marketing/hob-simple-light.png" alt="hob simple mode for office work, documents, and team tasks" width="900">
+  </picture>
+</p>
+
+---
+
+## Why hob is paid (and not open source)
+
+We have immense respect for open source software — hob builds on great open source tools and supports open source agents like OpenCode.
+
+hob itself is paid software, not free or open source, for two reasons:
+
+1. **Private AI by default costs money.** Every plan includes zero-data-retention inference out of the box. When private inference is not included by default, most people fall back to less private alternatives.
+2. **Clear, aligned incentives.** Charging customers directly for the workspace keeps the relationship simple: you are the customer, not the product. It lets us build a more capable, more private AI workspace for developers and teams without accepting funding or monetization paths that pull against user privacy.
+
+Your data always stays in a local database on your disk, and Enterprise plans can include source access or escrow. The first month of Pro is free with no card required — [see pricing](https://hob.app/pricing).
+
+---
 
 ## Send feedback from the app
 
-The fastest way to reach us is from inside hob. Select the smiley face in the
-top-right corner of the window.
+The fastest way to reach us is from inside hob. Select the smiley face in the top-right corner of the window.
 
 - **Feedback:** Send praise, ideas, or anything else. A person reads every note.
-- **Report a problem:** Describe what happened and what you expected. You can
-  paste screenshots, and you can choose to attach system information and the
-  debug logs for the related runs. If the problem needs more detail, select
-  **Restart in debug**, reproduce the problem, and then send the report.
+- **Report a problem:** Describe what happened and what you expected. You can paste screenshots, and you can choose to attach system information and debug logs. If the problem needs more detail, select **Restart in debug**, reproduce the problem, and then send the report.
 
-You choose what to attach. hob encrypts the report before it sends it. Add an
-email address if you want a reply.
+You choose what to attach. hob encrypts the report before it sends it. Add an email address if you want a reply.
 
 ## About this repository
 
-This repository is the public place to give feedback about hob. Use it to:
+This repository is the public issue tracker and feedback hub for hob. Use it to:
 
 - Report bugs in released builds.
 - Request features or workflow improvements.
 - Ask usage questions that can help other users.
 - Track public product issues.
 
-Do not report security vulnerabilities in public issues. See
-[SECURITY.md](SECURITY.md) for the procedure.
-
-## Before you open an issue
-
-1. Search the existing issues for duplicates.
-2. Give the hob version that you use. Say if it is a stable or a beta build.
-3. Give your operating system.
-4. Say how you use hob, if it is related: desktop, headless, browser IDE, hob
-   mobile, or relay.
-5. For UI bugs, attach a screenshot or a short screen recording.
-6. For agent or terminal bugs, attach the related log lines.
-
-If you can open hob, use **Report a problem** in the app first. It collects
-most of this information for you.
-
-## Debug logs
-
-If a problem is difficult to reproduce, start hob with `--debug` and attach the
-related lines from the log. Debug logs are very detailed. They help agents and
-maintainers find the cause.
-
-Beta builds write debug logs by default.
-
-hob writes debug logs to the `logs` directory in its app config directory:
-
-| OS | Log directory |
-| --- | --- |
-| Linux | `~/.config/SmartAppsCo/hob/logs/` |
-| macOS | `~/Library/Application Support/SmartAppsCo/hob/logs/` |
-| Windows | `%AppData%\SmartAppsCo\hob\logs\` |
-
-Each project has its own folder in this directory. Use the newest
-`hob_YYYYMMDD_HHMMSS_mmm_pid<pid>_run<runID>.log` file in the project folder.
-Other files from the same launch have the same `_run<runID>` suffix.
-
-Logs can contain file paths, project names, and parts of conversations. Remove
-private data before you attach them.
-
-## Scope
-
-This repository is for public coordination. It is not an open-source
-repository. It does not mirror the source code or the development history.
-
-All rights are reserved by SmartAppsCo LLC. See [LICENSE.md](LICENSE.md).
+Do not report security vulnerabilities in public issues. See [SECURITY.md](SECURITY.md) for the procedure.
